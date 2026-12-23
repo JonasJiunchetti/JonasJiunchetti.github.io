@@ -40,7 +40,7 @@ services:
     environment:
       CI: ${CI:-}
       HOME: /tmp
-      npm_config_update_notifier: "false"
+      npm_config_update_notifier: 'false'
       E2E_BASE_URL: http://preview:4173
     volumes:
       - .:/app
