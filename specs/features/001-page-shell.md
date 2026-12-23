@@ -1,7 +1,7 @@
 # F001: Page shell, look and languages
 
 ## Status
-ready
+done
 
 ## Source
 - Milestone M1 in [product.md](../product.md)

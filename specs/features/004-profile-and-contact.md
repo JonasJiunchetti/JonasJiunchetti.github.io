@@ -1,7 +1,7 @@
 # F004: Services, experience, CV and contact
 
 ## Status
-ready
+done
 
 ## Source
 - Milestone M1 in [product.md](../product.md)

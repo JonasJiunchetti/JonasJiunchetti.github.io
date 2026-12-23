@@ -1,7 +1,7 @@
 # F002: Introduction
 
 ## Status
-ready
+done
 
 ## Source
 - Milestone M1 in [product.md](../product.md)

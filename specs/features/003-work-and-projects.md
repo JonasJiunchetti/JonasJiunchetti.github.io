@@ -1,7 +1,7 @@
 # F003: Private work and projects
 
 ## Status
-ready
+done
 
 ## Source
 - Milestone M1 in [product.md](../product.md)
