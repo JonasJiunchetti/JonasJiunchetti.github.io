@@ -1,7 +1,7 @@
 ---
 status: approved
 mode: greenfield
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 # Foundations: JonasJiunchetti.github.io
@@ -33,6 +33,10 @@ last_updated: 2026-12-22
 | 10 | Versions | Node 26 LTS, TypeScript 6.0, React 19.3, Vite 8 | A |
 | 11 | Commits | Conventional Commits, squash pull requests into `main` | C |
 | 12 | Other apps | Linked from the page, hosted separately on the Oracle server | A |
+| 13 | Animation (M1) | Motion for React 15 | B |
+| 14 | Light effect (M1) | Own WebGL2 shader, no library, with a still fallback | B |
+| 15 | Languages (M1) | English and Portuguese at one address, own typed texts, no library | B |
+| 16 | Typeface (M1) | Geist and Geist Mono, served with the page | B |
 
 ---
 
@@ -217,6 +221,74 @@ Filled by `/plan-foundations --capabilities <milestone>`. **An empty Part B when
 
 Each capability is one block and follows the rules in §5.2, §6.2 and §7.2. If the owner named a library, it is **[LOCKED]**. If not, Claude proposes a default plus alternatives.
 
+### Capability: Animation
+
+| Item | Value |
+|------|-------|
+| Needed by | M1: "Movement and interaction that help the visitor understand, and that respect a 'reduce motion' setting" |
+| Library / service | Motion for React (`motion`), imported from `motion/react` |
+| Version | 15.x (15.0.3 checked on 2026-12-23; peer range includes React 19) |
+| Why this one | Owner's choice. Built for React, MIT license, reduced-motion support included |
+| Alternatives considered | GSAP (own "no charge" license, more manual wiring in React); CSS only |
+| Status | [LOCKED] |
+| Impacts: Dockerfile | none |
+| Impacts: compose | none |
+| Impacts: network | none |
+| Impacts: repo tree | none; shared animation helpers go in `src/shared/` |
+| Config / env vars | none |
+| Constraints | Use `LazyMotion` with the `m` components in strict mode, so only the needed features load. Set reduced motion once, in `src/app/`. Content is readable and usable with no animation running; nothing stays hidden waiting for one. Simple hover and focus effects use CSS |
+
+### Capability: Light effect
+
+| Item | Value |
+|------|-------|
+| Needed by | M1: "A clean, refined look made for Jonas", in the introduction |
+| Library / service | Own fragment shader on a WebGL2 canvas; no library |
+| Version | WebGL2 |
+| Why this one | Owner's choice. Glow and grain close to the visual reference, without the weight of a 3D library |
+| Alternatives considered | Three.js (only worth it for real 3D objects); CSS gradients |
+| Status | [LOCKED] |
+| Impacts: Dockerfile | none |
+| Impacts: compose | none |
+| Impacts: network | none |
+| Impacts: repo tree | none; lives in the introduction's feature folder |
+| Config / env vars | none |
+| Constraints | Decorative: hidden from screen readers, and text over it keeps its contrast. A still CSS version shows when WebGL2 is missing, the context is lost or the visitor prefers less motion. It loads after the text, stops drawing when off screen or in a background tab, and limits its resolution on phones |
+
+### Capability: Languages (English and Portuguese)
+
+| Item | Value |
+|------|-------|
+| Needed by | M1: "in English and Portuguese with a visible switch" |
+| Library / service | Own typed texts in `src/content/` and a small React context; no library |
+| Version | not applicable |
+| Why this one | Owner's choice. Two languages and few texts; TypeScript fails the build when a translation is missing |
+| Alternatives considered | Separate addresses `/` and `/pt/`; react-i18next |
+| Status | [LOCKED] |
+| Impacts: Dockerfile | none |
+| Impacts: compose | none |
+| Impacts: network | none; both languages are served at `/` |
+| Impacts: repo tree | none; `src/content/` already exists in §4 |
+| Config / env vars | none |
+| Constraints | First visit: Portuguese when the browser prefers it, otherwise English. The switch is remembered in `localStorage`, and the page works when storage is blocked. Changing language also updates `<html lang>` and the page title. Shared-link previews are always in English, because preview tools read only `index.html` |
+
+### Capability: Typeface
+
+| Item | Value |
+|------|-------|
+| Needed by | M1: "A clean, refined look made for Jonas" |
+| Library / service | Geist and Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) |
+| Version | 5.3.x (5.3.1 checked on 2026-12-23) |
+| Why this one | Owner's choice. Clean and technical; Mono is for small labels; SIL Open Font License |
+| Alternatives considered | Inter + Geist Mono; system fonts |
+| Status | [LOCKED] |
+| Impacts: Dockerfile | none |
+| Impacts: compose | none |
+| Impacts: network | none; font files are part of the build, with no call to a font service |
+| Impacts: repo tree | none |
+| Config / env vars | none |
+| Constraints | Font names are tokens in the theme file. Text shows in a system font while the files load |
+
 ---
 
 # PART C: Cross-cutting (core, decided before the PRD)
@@ -252,6 +324,8 @@ None block F000 or the PRD.
 |------|--------|--------|
 | 2026-12-22 | Core drafted | New project, before the PRD |
 | 2026-12-22 | Core approved; all proposed items locked | Owner approval |
+| 2026-12-23 | M1 capabilities: animation, light effect, languages, typeface | Needed by M1; tools chosen by the owner |
+| 2026-12-23 | M1 capabilities approved; all proposed items locked | Owner approval |
 
 ## 14. Scaffold acceptance (F000)
 
