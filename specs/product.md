@@ -23,12 +23,12 @@ We'll know we're right when **at least 3 of them get in touch and mention the pa
 | First impression | 4 of 5 test visitors can say what Jonas does and name one project after one minute | Short test with real people before launch |
 
 ## Scope
-**MVP (M1, first public version)**, in English and Portuguese with a visible switch, on phones and computers:
-- **Introduction**: who Jonas is and what he does, understood without scrolling.
-- **Project showcases**: ai-sql-bi-builder and docrag-chat. Each has the problem, what was built, images or a short video, and a link to the code. A link to the live app appears only when that app is online.
-- **Private client work**: described only by sector, type of delivery (for example payment gateway, back office, appointment workflow) and result. No client names, screenshots, code or links.
+**MVP (M1, first public version)**, in English and Portuguese with a visible switch, on phones and computers. The first visit follows the browser language, with English for anything other than Portuguese:
+- **Introduction**: who Jonas is and what he does, with his photo, understood without scrolling.
+- **Project showcases**: ai-sql-bi-builder and docrag-chat. Each has the problem, what was built, a picture of the app (a screenshot or a labelled illustration) and a link to the code. A link to the live app appears only when that app is online.
+- **Private client work**: described only by sector, type of delivery (for example payment gateway, back office, appointment workflow) and result. The sector (telemedicine) and the payment providers may be named. No client names, other identifying details, screenshots, code or links.
 - **Experience and skills**: work history, education and main technologies, easy to scan.
-- **CV**: a PDF to download.
+- **CV**: a PDF to download, one per language. The phone number appears only inside it.
 - **Services**: a short section on what Jonas can build for companies and how to start a conversation.
 - **Contact**: email and LinkedIn.
 
@@ -48,24 +48,18 @@ We'll know we're right when **at least 3 of them get in touch and mention the pa
 ## Delivery Milestones
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| M1 | Public launch | A visitor understands who Jonas is, sees his projects, private work, experience and services, downloads the CV and can contact him, in English or Portuguese | pending | — |
+| M1 | Public launch | A visitor understands who Jonas is, sees his projects, private work, experience and services, downloads the CV and can contact him, in English or Portuguese | in-progress | F001, F002, F003, F004, F005 |
 | M2 | Try the projects | A visitor tries a guided demo of a project inside the page, for example asking a question and seeing the SQL and a chart | pending | — |
 | M3 | Deeper proof for clients | A client reads detailed case studies, and new projects are shown with the same quality | pending | — |
 
 ## Open Questions
-- [ ] **M1**: which private deliveries can be described, and with which real results? Jonas supplies the list; results without a confirmed source are left out.
-- [ ] **M1**: do the contracts or partners allow describing this work anonymously?
-- [ ] **M1**: final texts for the introduction, experience, education and services, and the CV file. One CV or one per language?
-- [ ] **M1**: is there a photo of Jonas on the page?
-- [ ] **M1**: which 2 or 3 sites show the look Jonas wants?
-- [ ] **M1**: which language opens first: the visitor's browser language or always English?
 - [ ] **M2**: do demos use prepared sample answers, or call the live app? Live calls depend on that app being online and on its usage limits.
 - [ ] **M2**: which project gets the first demo?
 
 ## Risks
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| A client can be identified from an anonymous description | Medium | High | Only sector, delivery type and approved results; Jonas checks each text before launch |
+| A client can be identified from an anonymous description | Medium | High | Only sector, payment providers, delivery type and approved results; Jonas checks each text before launch |
 | Texts, images and CV are not ready and delay the launch | High | Medium | Collect the content first; launch with fewer items rather than placeholders |
 | Design ambition delays the launch | Medium | High | Demos stay in M2; M1 is judged by the first-impression test |
 | A project link leads to an app that is offline | Medium | Medium | Images or video always work without the app; hide the live link until the app is online |
@@ -73,4 +67,4 @@ We'll know we're right when **at least 3 of them get in touch and mention the pa
 | A public email address attracts spam | Medium | Low | Use an address kept for professional contact |
 
 ---
-*Status: APPROVED (2026-12-22) — requirements only.*
+*Status: APPROVED (2026-12-22), updated 2026-12-23 with the owner's M1 answers — requirements only.*

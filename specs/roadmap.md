@@ -2,6 +2,11 @@
 
 Status: proposed | ready | in-progress | blocked | done
 
-| ID | Feature | Milestone | Status | Depends on | Spec |
-|---|---|---|---|---|---|
-| F000 | Project scaffold | Foundations | done | none | `docs/foundations.md` Part A, Part C and §14 |
+| ID | Feature | Milestone | Priority | Depends on | Status | Spec |
+|---|---|---|---|---|---|---|
+| F000 | Project scaffold | Foundations | High | none | done | [foundations](../docs/foundations.md) Part A, Part C and §14 |
+| F001 | Page shell, look and languages | M1 | High | F000 | ready | [F001](features/001-page-shell.md) |
+| F002 | Introduction | M1 | High | F001 | ready | [F002](features/002-introduction.md) |
+| F003 | Private work and projects | M1 | High | F001 | ready | [F003](features/003-work-and-projects.md) |
+| F004 | Services, experience, CV and contact | M1 | High | F001 | ready | [F004](features/004-profile-and-contact.md) |
+| F005 | Launch | M1 | High | F002, F003, F004 | ready | [F005](features/005-launch.md) |
