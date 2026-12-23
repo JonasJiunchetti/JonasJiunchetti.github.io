@@ -24,7 +24,9 @@ test('the page opens with its styles and without errors', async ({ page }) => {
   await expect(page).toHaveTitle('Jonas Jiunchetti, full stack developer');
   await expect(page.getByRole('heading', { level: 1, name: 'Jonas Jiunchetti' })).toBeVisible();
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(7, 10, 11)');
-  expect(await page.evaluate(() => document.fonts.check('16px "Geist Variable"'))).toBe(true);
+  await expect
+    .poll(() => page.evaluate(() => document.fonts.check('16px "Geist Variable"')))
+    .toBe(true);
   expect(errors).toEqual([]);
 });
 

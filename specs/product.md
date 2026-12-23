@@ -48,7 +48,7 @@ We'll know we're right when **at least 3 of them get in touch and mention the pa
 ## Delivery Milestones
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| M1 | Public launch | A visitor understands who Jonas is, sees his projects, private work, experience and services, downloads the CV and can contact him, in English or Portuguese | in-progress | F001, F002, F003, F004, F005 |
+| M1 | Public launch | A visitor understands who Jonas is, sees his projects, private work, experience and services, downloads the CV and can contact him, in English or Portuguese | complete | F001, F002, F003, F004, F005 |
 | M2 | Try the projects | A visitor tries a guided demo of a project inside the page, for example asking a question and seeing the SQL and a chart | pending | — |
 | M3 | Deeper proof for clients | A client reads detailed case studies, and new projects are shown with the same quality | pending | — |
 

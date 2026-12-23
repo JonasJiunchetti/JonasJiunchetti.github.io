@@ -1,9 +1,9 @@
 # F005: Launch
 
 ## Status
-in-progress
+done
 
-FR-1 to FR-3 are met. The history check of 2026-12-23 found no secret, client name or phone number outside the CV files; repeat it right before publishing. FR-4 waits for the owner's go-ahead.
+Published on 2026-12-23 at `https://jonasjiunchetti.github.io`, after a repeated check of the full history found nothing private.
 
 ## Source
 - Milestone M1 in [product.md](../product.md)
