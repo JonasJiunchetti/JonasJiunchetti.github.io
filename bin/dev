@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Single entry point for development and CI (docs/foundations.md §6.3).
+# Every command runs inside a container; nothing uses the host's Node or npm.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+HOST_UID="$(id -u)"
+HOST_GID="$(id -g)"
+export HOST_UID HOST_GID
+
+usage() {
+  cat <<'USAGE'
+Usage: bin/dev <command> [args]
+
+  up                    Build the image and start the page at http://localhost:5173
+  down                  Stop and remove containers (volumes are kept)
+  logs [args]           Follow logs
+  sh                    Open a shell in the web container
+  build                 Check types and build the static page into dist/
+
+  test [args]           Unit and component tests (vitest run)
+  e2e [args]            Build, then run the browser tests against the built page (playwright test)
+  lint                  ESLint and Prettier check
+  fmt                   ESLint --fix and Prettier --write
+  typecheck             TypeScript check
+  npm <args>            npm inside the container (e.g. bin/dev npm install <package>)
+USAGE
+}
+
+compose() { docker compose "$@"; }
+
+# Run in the web container if it is up, otherwise in a one-off container.
+run_web() {
+  if [[ -n "$(compose ps --status running -q web 2>/dev/null)" ]]; then
+    compose exec web web-entrypoint "$@"
+  else
+    compose run --rm --no-deps web "$@"
+  fi
+}
+
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+  help | -h | --help) usage ;;
+  up)
+    compose up -d --build --wait "$@"
+    echo "Page: http://localhost:5173"
+    ;;
+  down) compose --profile e2e down ;;
+  logs) compose logs -f "$@" ;;
+  sh) run_web bash ;;
+  build) run_web npm run build ;;
+  test) run_web npx vitest run "$@" ;;
+  lint) run_web sh -c 'npx eslint . && npx prettier --check .' ;;
+  fmt) run_web sh -c 'npx eslint --fix . && npx prettier --write .' ;;
+  typecheck) run_web npm run typecheck ;;
+  npm) run_web npm "$@" ;;
+  e2e)
+    trap 'compose --profile e2e rm -sf preview e2e >/dev/null 2>&1 || true' EXIT
+    run_web npm run build
+    compose run --rm e2e npx playwright test "$@"
+    ;;
+  *)
+    echo "Unknown command: $cmd" >&2
+    usage >&2
+    exit 1
+    ;;
+esac

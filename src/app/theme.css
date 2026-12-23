@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+
+/* Design tokens. Placeholder values: the real look is decided when M1 is planned. */
+@theme {
+  --color-surface: #fafafa;
+  --color-ink: #18181b;
+  --color-ink-muted: #52525b;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-ink antialiased;
+  }
+}
