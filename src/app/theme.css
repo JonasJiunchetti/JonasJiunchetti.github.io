@@ -1,14 +1,69 @@
 @import 'tailwindcss';
 
-/* Design tokens. Placeholder values: the real look is decided when M1 is planned. */
+/* Design tokens (docs/architecture.md, Look). */
 @theme {
-  --color-surface: #fafafa;
-  --color-ink: #18181b;
-  --color-ink-muted: #52525b;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --color-surface: #070a0b;
+  --color-panel: #0d1213;
+  --color-line: #1f292b;
+  --color-ink: #eff5f4;
+  --color-ink-muted: #a3b0b1;
+  --color-accent: #a8efe1;
+  --color-accent-strong: #d3fbf3;
 }
 
 @layer base {
-  body {
-    @apply bg-surface text-ink antialiased;
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5.5rem;
+    background: var(--color-surface);
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  /* Sections receive focus from the header links; the heading already shows where you are. */
+  section:focus {
+    outline: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+}
+
+@utility page-width {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
